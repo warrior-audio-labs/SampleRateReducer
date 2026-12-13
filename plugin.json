@@ -1,0 +1,26 @@
+{
+  "slug": "SampleRateReducer",
+  "name": "Sample Rate Reducer",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/SampleRateReducer",
+  "manualUrl": "https://github.com/warrior-audio-labs/SampleRateReducer",
+  "sourceUrl": "https://github.com/warrior-audio-labs/SampleRateReducer",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "SampleRateReducer",
+      "name": "Sample Rate Reducer",
+      "description": "Accessible sample-rate reducer with sample-and-hold or average-hold reduction, bit-depth crush and smoothing for RackAccess.",
+      "tags": [
+        "Effect",
+        "Utility"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="128.5mm" viewBox="0 0 60 128.5">
+<rect width="60" height="128.5" fill="#1f2630"/>
+<rect x="0.5" y="0.5" width="59" height="127.5" fill="none" stroke="#4a5560"/>
+<text x="30" y="6" font-family="Arial, sans-serif" font-size="3" fill="#f0f0f0" text-anchor="middle" font-weight="bold">Sample Rate Reducer</text>
+<text x="14.90" y="9.40" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Amount</text>
+<text x="45.04" y="9.40" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Bits</text>
+<text x="14.90" y="25.66" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Smooth</text>
+<text x="45.04" y="25.66" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Mix</text>
+<text x="14.90" y="41.91" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Output</text>
+<text x="14.90" y="60.88" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Audio In</text>
+<text x="30.14" y="60.88" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Amount CV</text>
+<text x="45.04" y="60.88" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Mix CV</text>
+<text x="14.90" y="77.13" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Bits CV</text>
+<text x="30.14" y="77.13" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Smooth CV</text>
+<text x="30.14" y="93.39" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Audio Out</text>
+</svg>

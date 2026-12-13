@@ -1,10 +1,6 @@
 # Sample Rate Reducer
 
-<!-- OWNER DESCRIPTION TEXT GOES HERE: the module owner will type/paste the
-     description of what this module is. The agent replaces this comment block
-     with that verbatim text. Everything below is written by the agent. -->
-
-_Placeholder — module description to be supplied by the owner._
+This is a sample rate reducer for VCV rack.This README explains to you how to use the module if you are a blind user.This module was vibe coded. I am not a software developer and I do not claim to be.
 
 A polyphonic sample-rate reduction effect for VCV Rack, designed for
 RackAccess and VoiceOver: every control is a standard Rack widget with a clear

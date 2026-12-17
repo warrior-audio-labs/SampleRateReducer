@@ -29,6 +29,7 @@ static float parseFirstFloat(const std::string& s, bool* ok) {
 struct SampleRateReducer : Module {
 	enum ParamId {
 		AMOUNT_PARAM, BITS_PARAM, SMOOTH_PARAM, MIX_PARAM, OUTPUT_LEVEL_PARAM,
+		BYPASS_PARAM,
 		PARAMS_LEN
 	};
 	enum InputId {
@@ -136,6 +137,7 @@ struct SampleRateReducer : Module {
 		configParam<SmoothQuantity>(SMOOTH_PARAM, 0.f, 1.f, 0.f, "Smooth");
 		configParam<MixQuantity>(MIX_PARAM, 0.f, 1.f, 1.f, "Mix");
 		configParam<OutputQuantity>(OUTPUT_LEVEL_PARAM, 0.f, 1.f, 1.f, "Output Level");
+		configSwitch(BYPASS_PARAM, 0.f, 1.f, 0.f, "Bypass", {"Off", "On"});
 
 		configInput(AUDIO_IN, "Audio Input");
 		configInput(AMOUNT_CV, "Amount CV Input");
@@ -171,6 +173,7 @@ struct SampleRateReducer : Module {
 		outputs[AUDIO_OUT].setChannels(std::max(1, inCh));
 		float outLevel = effOutput();
 		int mode = srrClampi(holdMode, 0, 1);
+		bool bypass = paramVal(BYPASS_PARAM) > 0.5f;
 
 		for (int ch = 0; ch < 16; ch++) {
 			if (ch >= inCh) {
@@ -179,6 +182,15 @@ struct SampleRateReducer : Module {
 			}
 			// Normalised domain: x = volts / 5, sanitised.
 			float x = srrSan(inputs[AUDIO_IN].getVoltage(ch)) / 5.f;
+			if (bypass) {
+				holdValue[ch] = x;
+				smoothY[ch] = x;
+				avgSum[ch] = 0.f;
+				avgCount[ch] = 0;
+				countdown[ch] = 0;
+				outputs[AUDIO_OUT].setVoltage(srrClampf(srrSan(x * 5.f), -10.f, 10.f), ch);
+				continue;
+			}
 
 			int period = holdPeriod(effAmount(ch));
 			float wet;
@@ -263,6 +275,7 @@ struct SampleRateReducerWidget : ModuleWidget {
 		addParam(createParamCentered<RoundBlackKnob>(Vec(44.f, 92.f), module, SampleRateReducer::SMOOTH_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(133.f, 92.f), module, SampleRateReducer::MIX_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(44.f, 140.f), module, SampleRateReducer::OUTPUT_LEVEL_PARAM));
+		addParam(createParamCentered<CKSS>(Vec(44.f, 292.f), module, SampleRateReducer::BYPASS_PARAM));
 
 		// Inputs.
 		addInput(createInputCentered<PJ301MPort>(Vec(44.f, 196.f), module, SampleRateReducer::AUDIO_IN));
@@ -272,7 +285,7 @@ struct SampleRateReducerWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(Vec(89.f, 244.f), module, SampleRateReducer::SMOOTH_CV));
 
 		// Output.
-		addOutput(createOutputCentered<PJ301MPort>(Vec(89.f, 292.f), module, SampleRateReducer::AUDIO_OUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(133.f, 292.f), module, SampleRateReducer::AUDIO_OUT));
 	}
 
 	void appendContextMenu(Menu* menu) override {

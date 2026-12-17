@@ -12,5 +12,6 @@
 <text x="45.04" y="60.88" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Mix CV</text>
 <text x="14.90" y="77.13" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Bits CV</text>
 <text x="30.14" y="77.13" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Smooth CV</text>
-<text x="30.14" y="93.39" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Audio Out</text>
+<text x="14.90" y="93.39" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Bypass</text>
+<text x="45.04" y="93.39" font-family="Arial, sans-serif" font-size="2.2" fill="#d7dde2" text-anchor="middle">Audio Out</text>
 </svg>
